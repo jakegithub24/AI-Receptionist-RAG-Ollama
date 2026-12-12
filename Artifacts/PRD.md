@@ -1,24 +1,26 @@
 # Project Requirements Document
 
 ## Overview
-**AI-Receptionist-RAG-Ollama** is an AI-powered virtual receptionist designed to handle customer inquiries using a generic business dataset, Retrieval-Augmented Generation (RAG), and a locally hosted LLM via Ollama with a custom `Modelfile`.
+**AI-Receptionist-RAG-Ollama** is an AI-powered virtual receptionist web application that answers customer inquiries using uploaded business detail PDFs, Retrieval-Augmented Generation (RAG), and a locally hosted LLM via Ollama with a custom `Modelfile`.
 
 ## Goals
-- Provide accurate, context-aware customer support grounded in business documentation.
+- Allow uploading business detail PDFs and ingesting them into a RAG knowledge base.
+- Provide accurate, context-aware question answering grounded in the uploaded documents.
 - Maintain a polite, consistent receptionist persona.
-- Run locally using open tools without relying on external LLM APIs.
+- Run locally without relying on external LLM APIs.
 
 ## Functional Requirements
-- **Customer Query Handling**: Understand and respond to common customer questions (e.g., business hours, services, FAQs, general inquiries) based on the provided business dataset.
-- **Knowledge Retrieval (RAG)**: Search and retrieve relevant context from the generic business dataset before generating responses.
+- **Business PDF Upload**: Allow users to add one or more PDF files containing business details.
+- **RAG Ingestion Trigger**: Provide a **Submit** button that triggers ingestion of the uploaded PDFs into the RAG pipeline and confirms completion.
+- **Assistant Page (Q&A)**: Once ingestion is complete, allow users to navigate to the **Assistant** page to ask questions and receive grounded answers.
+- **Knowledge Retrieval (RAG)**: Retrieve relevant context from the ingested PDFs before generating each response.
 - **Custom Persona**: Enforce receptionist tone, boundaries, and instructions through a custom Ollama `Modelfile`.
-- **Web Interface**: Offer a clean, easy-to-use chat UI for customers to interact with the receptionist.
 
 ## User Flow
-1. A customer opens the web interface and enters a question.
-2. The backend retrieves relevant information from the business dataset.
-3. The LLM generates a grounded response using the retrieved context and receptionist persona.
-4. The response is displayed clearly to the customer in the chat UI.
+1. User opens the website and adds PDFs containing business details.
+2. User clicks the **Submit** button to ingest the PDFs for RAG.
+3. Once ingestion completes, the user navigates to the **Assistant** page.
+4. User asks questions on the Assistant page and receives answers based on the ingested business PDFs.
 
 ## Non-Goals (Initial Version)
 - Live human agent handoff or CRM/calendar write integrations.
