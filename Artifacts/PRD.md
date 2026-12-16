@@ -1,27 +1,37 @@
 # Project Requirements Document
 
 ## Overview
-**AI-Receptionist-RAG-Ollama** is an AI-powered virtual receptionist web application that answers customer inquiries using uploaded business detail PDFs, Retrieval-Augmented Generation (RAG), and a locally hosted LLM via Ollama with a custom `Modelfile`.
+**AI-Receptionist-RAG-Ollama** is a reusable, locally hosted AI receptionist web application built with Retrieval-Augmented Generation (RAG) and Ollama using a custom `Modelfile`. It combines a **public-facing business website** featuring an embedded customer chatbot with an **Argon2id-authenticated `/admin` portal** where administrators upload business-related PDFs. Public visitors chat directly on the business website using those uploaded PDFs as context, making the entire project reusable across different businesses by changing only the PDFs.
 
 ## Goals
-- Allow uploading business detail PDFs and ingesting them into a RAG knowledge base.
-- Provide accurate, context-aware question answering grounded in the uploaded documents.
-- Maintain a polite, consistent receptionist persona.
-- Run locally without relying on external LLM APIs.
+- Provide a public-facing business website with an integrated AI receptionist chatbot for visitors.
+- Restrict `/admin` browsing and knowledge-base management to authenticated administrators using **Argon2id** password hashing.
+- Enable admins to upload business-related information PDFs and ingest/refresh them in the RAG knowledge base.
+- Ground all public chatbot responses in the admin-uploaded business PDFs without relying on external LLM APIs.
+- Keep the application completely reusable so adapting it to another business requires changing only the uploaded PDFs.
 
 ## Functional Requirements
-- **Business PDF Upload**: Allow users to add one or more PDF files containing business details.
-- **RAG Ingestion Trigger**: Provide a **Submit** button that triggers ingestion of the uploaded PDFs into the RAG pipeline and confirms completion.
-- **Assistant Page (Q&A)**: Once ingestion is complete, allow users to navigate to the **Assistant** page to ask questions and receive grounded answers.
-- **Knowledge Retrieval (RAG)**: Retrieve relevant context from the ingested PDFs before generating each response.
-- **Custom Persona**: Enforce receptionist tone, boundaries, and instructions through a custom Ollama `Modelfile`.
+- **Public Business Website & Embedded Chatbot (`/`)**: Serve a public-facing business landing page with an integrated chatbot interface where visitors can ask questions without logging in.
+- **Protected Admin Portal (`/admin`)**: Require **Argon2id** authentication and session validation before allowing access to `/admin` pages or actions; redirect unauthenticated requests to an admin login view.
+- **Business PDF Upload & Ingestion**: Allow the authenticated admin in `/admin` to upload one or more business-related PDFs, replace or update the knowledge base, and trigger RAG ingestion with clear completion status.
+- **RAG Context Retrieval**: Retrieve relevant chunks from the admin-uploaded PDFs for every public chatbot query so responses reflect the current business documents.
+- **Reusable Business-Agnostic Persona**: Enforce a polite, consistent receptionist tone and strict grounding rules via a custom Ollama `Modelfile` that works across any business domain without code or prompt rewrites when PDFs change.
 
-## User Flow
-1. User opens the website and adds PDFs containing business details.
-2. User clicks the **Submit** button to ingest the PDFs for RAG.
-3. Once ingestion completes, the user navigates to the **Assistant** page.
-4. User asks questions on the Assistant page and receives answers based on the ingested business PDFs.
+## User Flows
+
+### Admin Flow (`/admin`)
+1. Admin navigates to `/admin` and authenticates with credentials verified via **Argon2id**.
+2. Once authenticated, the admin browses the `/admin` dashboard and uploads business-related information PDFs.
+3. Admin clicks **Submit** to ingest/update the PDFs into the RAG vector store and receives confirmation.
+
+### Public Visitor Flow (`/`)
+1. Visitor opens the public-facing business website.
+2. Visitor uses the chatbot directly on the website to ask business-related questions (e.g., services, hours, policies, pricing).
+3. The chatbot retrieves context from the admin-uploaded PDFs and responds as the business's AI receptionist.
+
+## Reusability Requirement
+- The codebase, routes, UI, and custom `Modelfile` remain unchanged across deployments; switching to a different business requires only uploading/replacing the business PDFs in `/admin`.
 
 ## Non-Goals (Initial Version)
-- Live human agent handoff or CRM/calendar write integrations.
-- Multi-tenant authentication or user account management.
+- Public customer account registration or multi-tenant user management.
+- Live human agent handoff or external CRM/calendar write integrations.
