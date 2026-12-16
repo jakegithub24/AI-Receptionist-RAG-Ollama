@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Upload Business PDFs{% endblock %}
+{% block content %}
+<h1>Business PDF Upload</h1>
+<p class="subtitle">
+  Add PDF files containing your business details, then click
+  <strong>Submit</strong> to ingest them into the RAG knowledge base.
+</p>
+
+<form id="upload-form" method="POST" action="{{ url_for('upload') }}"
+      enctype="multipart/form-data">
+  <label for="pdfs" class="dropzone">
+    <span class="material-icons">cloud_upload</span>
+    <span>Click to select PDF files</span>
+    <input type="file" id="pdfs" name="pdfs"
+           accept="application/pdf" multiple required>
+  </label>
+
+  <ul id="file-list" class="file-list"></ul>
+
+  <button type="submit" id="submit-btn" class="btn-primary">
+    <span class="material-icons">check_circle</span>
+    <span>Submit</span>
+  </button>
+
+  <div id="status" class="status"></div>
+</form>
+{% endblock %}
