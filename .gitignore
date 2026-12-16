@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Flask & Session Data
+instance/
+.flask_session/
+flask_session/
+
+# Uploaded PDFs & Vector Store Data
+uploads/
+data/
+vectorstore/
+chroma_db/
+faiss_index/
+*.sqlite3
+*.db
+
+# Logs & Cache
+*.log
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# IDEs & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

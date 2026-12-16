@@ -1,0 +1,116 @@
+{% extends "admin/base_admin.html" %}
+
+{% block title %}Knowledge Base | Admin Portal{% endblock %}
+{% block admin_heading %}Knowledge Base Management{% endblock %}
+
+{% block admin_actions %}
+<a href="/" class="btn btn-secondary">
+  <span class="material-icons-round" aria-hidden="true">chat</span>
+  <span>Open Public Chatbot</span>
+</a>
+{% endblock %}
+
+{% block admin_content %}
+<div class="admin-grid">
+  <section class="card">
+    <h2 class="section-title">
+      <span class="material-icons-round" aria-hidden="true">upload_file</span>
+      <span>Upload Business PDFs</span>
+    </h2>
+    <p class="section-subtitle">
+      Upload PDFs containing business details (services, hours, pricing, policies). Public chatbot answers are grounded in these documents.
+    </p>
+
+    <div
+      id="ingestion-status"
+      class="alert {% if ingestion_state == 'success' %}alert-success{% elif ingestion_state == 'error' %}alert-error{% else %}alert-info{% endif %}"
+      role="status"
+      aria-live="polite"
+      {% if not ingestion_message %}hidden{% endif %}
+    >
+      <span class="material-icons-round" aria-hidden="true">info</span>
+      <span id="ingestion-status-text">{{ ingestion_message | default('') }}</span>
+    </div>
+
+    <form
+      id="pdf-upload-form"
+      action="/admin/upload"
+      method="post"
+      enctype="multipart/form-data"
+    >
+      <label for="pdf-files" class="upload-dropzone" id="upload-dropzone">
+        <span class="material-icons-round upload-icon" aria-hidden="true">picture_as_pdf</span>
+        <span class="upload-title">Choose PDF files to upload</span>
+        <span class="upload-hint">Select one or more <code>.pdf</code> files</span>
+        <input
+          type="file"
+          id="pdf-files"
+          name="pdfs"
+          accept=".pdf,application/pdf"
+          multiple
+          required
+          class="upload-input"
+        >
+      </label>
+
+      <ul id="selected-files-list" class="selected-files-list" aria-live="polite"></ul>
+
+      <label class="checkbox-row" for="replace-existing">
+        <input type="checkbox" id="replace-existing" name="replace_existing" value="1" checked>
+        <span>Replace existing business PDFs (recommended when switching businesses)</span>
+      </label>
+
+      <div class="form-actions">
+        <button type="submit" id="upload-submit-btn" class="btn btn-primary">
+          <span class="material-icons-round" aria-hidden="true">cloud_upload</span>
+          <span>Submit &amp; Ingest PDFs</span>
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="section-header">
+      <h2 class="section-title">
+        <span class="material-icons-round" aria-hidden="true">folder_open</span>
+        <span>Active Business PDFs</span>
+      </h2>
+      <span class="count-badge" id="pdf-count-badge">{{ uploaded_pdfs | default([]) | length }}</span>
+    </div>
+    <p class="section-subtitle">
+      Currently indexed documents available as context for the public-facing chatbot.
+    </p>
+
+    <div id="active-pdfs-container">
+      {% if uploaded_pdfs %}
+      <ul class="pdf-list" id="active-pdfs-list">
+        {% for pdf in uploaded_pdfs %}
+        <li class="pdf-item" data-filename="{{ pdf.name if pdf is mapping else pdf }}">
+          <div class="pdf-meta">
+            <span class="material-icons-round pdf-file-icon" aria-hidden="true">description</span>
+            <div>
+              <span class="pdf-name">{{ pdf.name if pdf is mapping else pdf }}</span>
+              {% if pdf is mapping and pdf.size_kb is defined %}
+              <span class="pdf-size">{{ pdf.size_kb }} KB</span>
+              {% endif %}
+            </div>
+          </div>
+          <form action="/admin/delete/{{ pdf.name if pdf is mapping else pdf }}" method="post" class="pdf-delete-form">
+            <button type="submit" class="btn btn-secondary btn-sm" aria-label="Delete {{ pdf.name if pdf is mapping else pdf }}">
+              <span class="material-icons-round" aria-hidden="true">delete_outline</span>
+              <span>Remove</span>
+            </button>
+          </form>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <div class="empty-state" id="empty-pdfs-state">
+        <span class="material-icons-round" aria-hidden="true">inbox</span>
+        <p>No business PDFs uploaded yet. Upload PDFs on the left to populate the chatbot&rsquo;s knowledge base.</p>
+      </div>
+      {% endif %}
+    </div>
+  </section>
+</div>
+{% endblock %}
