@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Portal | {{ business_name | default('AI Receptionist') }}{% endblock %}
+{% block brand_icon %}shield{% endblock %}
+
+{% block nav_items %}
+<li>
+  <a href="/" class="nav-link">
+    <span class="material-icons-round" aria-hidden="true">public</span>
+    <span>Public Site</span>
+  </a>
+</li>
+<li>
+  <a href="/admin" class="nav-link active">
+    <span class="material-icons-round" aria-hidden="true">upload_file</span>
+    <span>Knowledge Base</span>
+  </a>
+</li>
+{% if session is defined and session.get('admin_authenticated') %}
+<li>
+  <a href="/admin/logout" class="nav-link">
+    <span class="material-icons-round" aria-hidden="true">logout</span>
+    <span>Logout</span>
+  </a>
+</li>
+{% endif %}
+{% endblock %}
+
+{% block content %}
+<section class="admin-shell">
+  <div class="admin-header-bar">
+    <h1 class="admin-title">
+      <span class="material-icons-round" aria-hidden="true">admin_panel_settings</span>
+      <span>{% block admin_heading %}Admin Portal{% endblock %}</span>
+    </h1>
+    {% block admin_actions %}{% endblock %}
+  </div>
+
+  {% block admin_content %}{% endblock %}
+</section>
+{% endblock %}
