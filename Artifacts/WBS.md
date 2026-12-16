@@ -7,7 +7,7 @@ This document breaks down the reusable **AI-Receptionist-RAG-Ollama** project in
 
 ## Stage 1: Frontend (HTML, CSS, JS, Jinja2)
 - [x] **1.1 Base Layout & Styling**: Create the base Jinja2 templates, responsive CSS styling, **Google Fonts**, and **Google Material Icons** designed as a reusable layout across businesses. *(Completed)*
-- **1.2 Public Business Website & Chatbot UI (`/`)**: Build the public-facing business website featuring an integrated AI Receptionist chatbot interface for visitor queries and responses.
+- [x] **1.2 Public Business Website & Chatbot UI (`/`)**: Build the public-facing business website featuring an integrated AI Receptionist chatbot interface for visitor queries and responses. *(Completed)*
 - **1.3 Admin Login & PDF Management UI (`/admin`)**: Build the admin login page and `/admin` dashboard to upload business-related PDFs, view/manage active PDFs, click **Submit** for RAG ingestion, and display ingestion status.
 - **1.4 Client-Side Logic**: Implement JavaScript handlers for public chatbot messaging (loading/error states, message rendering) and admin PDF upload/ingestion feedback.
 
