@@ -632,6 +632,21 @@ a {
   font-weight: 500;
 }
 
+.chatbot-status.is-error {
+  color: var(--danger);
+}
+
+.chat-bubble-typing {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.chat-message-bot .chat-bubble-error {
+  background-color: #fef2f2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+
 .chat-messages {
   flex: 1;
   overflow-y: auto;
