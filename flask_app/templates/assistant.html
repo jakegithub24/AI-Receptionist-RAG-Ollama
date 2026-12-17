@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}AI Assistant{% endblock %}
+{% block content %}
+<h1>AI Receptionist Assistant</h1>
+<p class="subtitle">Ask questions grounded in your uploaded business PDFs.</p>
+
+<div id="chat-window" class="chat-window"></div>
+
+<form id="ask-form" class="ask-form">
+  <input type="text" id="question" placeholder="Ask a question..."
+         autocomplete="off" required>
+  <button type="submit" class="btn-primary">
+    <span class="material-icons">send</span>
+  </button>
+</form>
+{% endblock %}
