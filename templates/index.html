@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}{{ business_name | default('Welcome') }} | AI Receptionist{% endblock %}
+
+{% block content %}
+<section class="public-layout">
+  <div class="business-overview">
+    <div class="hero-badge">
+      <span class="material-icons-round" aria-hidden="true">auto_awesome</span>
+      <span>24/7 Local AI Receptionist</span>
+    </div>
+
+    <h1 class="hero-title">{{ business_headline | default('Welcome to Our Business') }}</h1>
+    <p class="hero-subtitle">
+      {{ business_description | default('Get instant, accurate answers about our services, hours, policies, and general information directly from our official business documents.') }}
+    </p>
+
+    <div class="info-grid">
+      <article class="card info-card">
+        <span class="material-icons-round info-icon" aria-hidden="true">schedule</span>
+        <h2>Hours &amp; Availability</h2>
+        <p>Ask our assistant about operating hours, holiday schedules, and appointment availability.</p>
+      </article>
+
+      <article class="card info-card">
+        <span class="material-icons-round info-icon" aria-hidden="true">work_outline</span>
+        <h2>Services &amp; Pricing</h2>
+        <p>Explore offerings, service details, and pricing straight from our uploaded brochures.</p>
+      </article>
+
+      <article class="card info-card">
+        <span class="material-icons-round info-icon" aria-hidden="true">policy</span>
+        <h2>Policies &amp; FAQs</h2>
+        <p>Find answers on terms, booking policies, contact details, and frequently asked questions.</p>
+      </article>
+    </div>
+  </div>
+
+  <aside class="card chatbot-panel" aria-label="AI Receptionist Chatbot">
+    <div class="chatbot-header">
+      <div class="chatbot-identity">
+        <span class="chatbot-avatar" aria-hidden="true">
+          <span class="material-icons-round">support_agent</span>
+        </span>
+        <div>
+          <h2 class="chatbot-name">{{ assistant_name | default('AI Receptionist') }}</h2>
+          <p class="chatbot-status" id="chat-status">Ready to help</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-messages" id="chat-messages" role="log" aria-live="polite">
+      <div class="chat-message chat-message-bot">
+        <div class="chat-bubble">
+          Hello! I&rsquo;m your virtual receptionist. Ask me anything about our business based on our official documents.
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-suggestions" aria-label="Suggested questions">
+      <button type="button" class="suggestion-chip" data-question="What services do you offer?">
+        Services offered
+      </button>
+      <button type="button" class="suggestion-chip" data-question="What are your business hours?">
+        Business hours
+      </button>
+      <button type="button" class="suggestion-chip" data-question="How can I contact you?">
+        Contact info
+      </button>
+    </div>
+
+    <form class="chat-form" id="chat-form" autocomplete="off">
+      <label for="chat-input" class="sr-only">Ask a question</label>
+      <input
+        type="text"
+        id="chat-input"
+        name="question"
+        class="form-control chat-input"
+        placeholder="Ask a question about our business..."
+        required
+      >
+      <button type="submit" id="chat-send-btn" class="btn btn-primary chat-send-btn" aria-label="Send message">
+        <span class="material-icons-round" aria-hidden="true">send</span>
+        <span>Send</span>
+      </button>
+    </form>
+  </aside>
+</section>
+{% endblock %}

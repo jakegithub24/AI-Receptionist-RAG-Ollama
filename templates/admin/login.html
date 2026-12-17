@@ -1,0 +1,57 @@
+{% extends "admin/base_admin.html" %}
+
+{% block title %}Admin Login | {{ business_name | default('AI Receptionist') }}{% endblock %}
+{% block admin_heading %}Admin Sign In{% endblock %}
+
+{% block admin_content %}
+<div class="auth-wrapper">
+  <div class="card auth-card">
+    <div class="auth-header">
+      <span class="auth-icon" aria-hidden="true">
+        <span class="material-icons-round">lock</span>
+      </span>
+      <h2>Administrator Access</h2>
+      <p>Sign in to upload and manage the business PDFs used by the public chatbot.</p>
+    </div>
+
+    {% if error %}
+    <div class="alert alert-error" role="alert">
+      <span class="material-icons-round" aria-hidden="true">error_outline</span>
+      <span>{{ error }}</span>
+    </div>
+    {% endif %}
+
+    <form action="/admin/login" method="post" id="admin-login-form">
+      <div class="form-group">
+        <label for="username" class="form-label">Username</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          class="form-control"
+          autocomplete="username"
+          required
+          autofocus
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="password" class="form-label">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          class="form-control"
+          autocomplete="current-password"
+          required
+        >
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block" id="login-submit-btn">
+        <span class="material-icons-round" aria-hidden="true">login</span>
+        <span>Sign In</span>
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}

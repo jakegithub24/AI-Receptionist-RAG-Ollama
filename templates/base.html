@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ business_name | default('Business Portal') }}{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block styles %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="/" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <span class="material-icons-round">{% block brand_icon %}business{% endblock %}</span>
+        </span>
+        <span>{% block brand_name %}{{ business_name | default('AI Receptionist') }}{% endblock %}</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          {% block nav_items %}
+          <li>
+            <a href="/" class="nav-link">
+              <span class="material-icons-round" aria-hidden="true">home</span>
+              <span>Home</span>
+            </a>
+          </li>
+          <li>
+            <a href="/admin" class="nav-link">
+              <span class="material-icons-round" aria-hidden="true">admin_panel_settings</span>
+              <span>Admin</span>
+            </a>
+          </li>
+          {% endblock %}
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      {% with messages = get_flashed_messages(with_categories=true) if get_flashed_messages is defined else [] %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }}" role="alert">
+              <span class="material-icons-round" aria-hidden="true">info</span>
+              <span>{{ message }}</span>
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>{% block footer_text %}&copy; {{ current_year | default('2026') }} {{ business_name | default('Business Portal') }}. Powered by local RAG &amp; Ollama.{% endblock %}</span>
+      {% block footer_links %}
+      <a href="/admin" class="nav-link">Admin Portal</a>
+      {% endblock %}
+    </div>
+  </footer>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>
