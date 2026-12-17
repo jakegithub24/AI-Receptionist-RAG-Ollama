@@ -9,7 +9,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 
 OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
-MODEL_NAME      = os.getenv("OLLAMA_MODEL", "ai-receptionist")
+MODEL_NAME      = os.getenv("OLLAMA_MODEL", "TGBA")
 EMBED_MODEL     = os.getenv("OLLAMA_EMBED_MODEL", "nomic-embed-text")
 
 _vectorstore = None
