@@ -64,14 +64,19 @@ def answer_question(question: str) -> str:
 
     retriever = _vectorstore.as_retriever(search_kwargs={"k": 4})
     docs = retriever.invoke(question)
+    if not docs:
+        return ("I don't have that information in the business documents "
+                "right now. Please contact us directly or ask about something else.")
     context = "\n\n".join(d.page_content for d in docs)
 
     prompt = ChatPromptTemplate.from_messages([
         ("system",
-         "You are a polite, professional AI receptionist. "
-         "Answer the customer's question using ONLY the provided business context. "
-         "If the answer is not in the context, politely say you don't have that "
-         "information and offer to help with something else. Keep answers concise."),
+         "Follow the assistant persona and tone defined for this model. "
+         "Answer using only the business context provided below. "
+         "If the context does not contain the answer, say you don't have that "
+         "information and offer to help with something else. "
+         "Do not invent business details. Do not claim to be error-free. "
+         "Keep answers concise."),
         ("human",
          "Business context:\n{context}\n\nCustomer question: {question}"),
     ])
