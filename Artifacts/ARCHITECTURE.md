@@ -64,12 +64,12 @@ flowchart TB
 - **`ai_service/main.py`**: FastAPI app exposing `/health`, `/ingest` (validates `.pdf` uploads and runs ingestion in a threadpool), and `/ask` (returns grounded answers for non-empty questions).
 - **`ai_service/rag.py`**:
   - **Ingestion (`ingest_pdfs`)**: Writes uploaded bytes to temporary files, loads pages with `PyPDFLoader`, splits text with `RecursiveCharacterTextSplitter` (`chunk_size=800`, `chunk_overlap=150`), embeds via `OllamaEmbeddings`, and indexes into an in-memory `FAISS` store.
-  - **Q&A (`answer_question`)**: Retrieves the top 4 matching chunks and passes them with the user question to `ChatOllama` (`temperature=0.3`).
+  - **Q&A (`answer_question`)**: Retrieves the top 4 matching chunks and passes them with the user question to `ChatOllama` (`temperature=0.05`, matching the `Modelfile`).
 
 ### 3. Model Layer (`ai_service/Modelfile` & Ollama)
-- **`ai_service/Modelfile`**: Defines a custom Ollama model (`FROM phi4-mini`, `num_ctx 8192`, `temperature 0.3`) with receptionist system instructions.
+- **`ai_service/Modelfile`**: Defines a custom Ollama model (`FROM phi4-mini`, `num_ctx 8192`, `temperature 0.05`) with a **business-agnostic** receptionist system prompt: the persona defines tone and behaviour only, while all business facts (hours, prices, products, policies, address, contacts) must come from the retrieved PDF context, with explicit missing-information fallbacks and few-shot refusal examples.
 
 ## Current Post-Merge Integration Notes
 Following the merge of `development` into `main`, the UI templates and backend services live side-by-side and require the next WBS stages to unify:
 1. **Stage 2 (Flask Backend & Auth)**: Wire `flask_app/app.py` (or a unified Flask entrypoint) to serve root `templates/` & `static/`, expose `/api/chat`, and enforce **Argon2id** (`argon2-cffi`) authentication on `/admin`.
-2. **Stage 3 (AI Reusability)**: Generalize `ai_service/Modelfile` away from business-specific details so only PDFs change per business, and add vector store replacement/reset support in `ai_service/rag.py`.
+2. **Stage 3 (AI Reusability)**: The `ai_service/Modelfile` persona is now business-agnostic and grounded solely in retrieved PDF context (no hardcoded shop facts); the remaining item is vector store replacement/reset support in `ai_service/rag.py`.

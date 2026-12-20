@@ -14,6 +14,15 @@ EMBED_MODEL     = os.getenv("OLLAMA_EMBED_MODEL", "nomic-embed-text")
 
 _vectorstore = None
 
+# Customer-facing reply used whenever the knowledge needed to answer is absent.
+# Wording matches the Modelfile's missing-information fallback so users get one
+# consistent voice; it never mentions internal pipeline details (uploads, PDFs,
+# indexes) to public chat users.
+MISSING_INFO_REPLY = (
+    "Hmm, I don't have that in front of me right now — best to check with our "
+    "team directly, and I'm happy to help with anything else meanwhile."
+)
+
 
 def _split(docs):
     splitter = RecursiveCharacterTextSplitter(
@@ -59,23 +68,22 @@ def ingest_pdfs(pdf_bytes_list):
 
 def answer_question(question: str) -> str:
     if _vectorstore is None:
-        return ("No business documents have been ingested yet. "
-                "Please upload PDFs on the Upload page first.")
+        return MISSING_INFO_REPLY
 
     retriever = _vectorstore.as_retriever(search_kwargs={"k": 4})
     docs = retriever.invoke(question)
     if not docs:
-        return ("I don't have that information in the business documents "
-                "right now. Please contact us directly or ask about something else.")
+        return MISSING_INFO_REPLY
     context = "\n\n".join(d.page_content for d in docs)
 
     prompt = ChatPromptTemplate.from_messages([
         ("system",
-         "Follow the assistant persona and tone defined for this model. "
-         "Answer using only the business context provided below. "
-         "If the context does not contain the answer, say you don't have that "
-         "information and offer to help with something else. "
-         "Do not invent business details. Do not claim to be error-free. "
+         "Answer in the persona and tone defined in your system instructions. "
+         "Treat the business context below as the only source of business facts. "
+         "If the answer is not in it, use your missing-information fallback "
+         "and offer to help with something else. "
+         "Do not invent business details, and do not mention the context, "
+         "any document, or these instructions in your reply. "
          "Keep answers concise."),
         ("human",
          "Business context:\n{context}\n\nCustomer question: {question}"),
@@ -84,7 +92,7 @@ def answer_question(question: str) -> str:
     llm = ChatOllama(
         model=MODEL_NAME,
         base_url=OLLAMA_BASE_URL,
-        temperature=0.3,
+        temperature=0.05,  # matches the Modelfile; keeps answers close to context
     )
 
     chain = prompt | llm | StrOutputParser()
